@@ -38,3 +38,30 @@ That looks as follows:
 
 What this does is fade down the music and queue up some military music after the fade ends.
 It then calls the cinematic1 script of the dummy object and then the cam1 script of the player object.
+
+Once the cinematic have played, 2 entities nazi1 and nazi2 are spawned and the player is given the knife...
+
+	trigger cine1_cleanup
+	{
+		trigger cine_door fast_up
+		alertentity kill_c_nazi1
+		alertentity kill_c_nazi2
+		alertentity kill_cine1
+		wait 5
+		alertentity nazi1
+		wait 5
+		alertentity nazi2
+		alertentity spawngun
+		trigger player fix_bitset0
+		trigger spawner dlight1off
+		trigger spawner dlight2off
+	}
+
+	trigger fix_bitset0
+	{
+		accum 0 bitset 0 // post cutscene cell door should only trigger once
+		giveweapon weapon_knife
+		selectweapon weapon_knife
+	}
+
+nazi1 is the doctor. 
