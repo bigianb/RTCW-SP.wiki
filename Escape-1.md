@@ -19,7 +19,7 @@ The bsp file also contains a list of objects called entities. Entities have a cl
 
 Every .bsp file has an entity called worldspawn which contains general level properties.
 
-## escape.ai and escape.script
+## escape1.ai and escape1.script
 
 The script and ai files are very similar - I'm not really sure what the difference is other than convention.
 The ai file contains item specific logic for actual entities in the level. The script file contains more generic logic
